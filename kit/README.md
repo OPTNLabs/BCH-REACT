@@ -25,7 +25,7 @@ npm -w kit run test
 
 ---
 
-## Configuration (no `.env`)
+## Configuration
 
 Edit:
 

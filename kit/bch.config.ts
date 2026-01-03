@@ -1,6 +1,5 @@
 // bch.config.ts
 // Single source of truth for networks + endpoints + build output paths.
-// No .env by design — edit this file directly.
 
 export type BCHNetwork = "mainnet" | "chipnet";
 

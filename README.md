@@ -5,7 +5,6 @@ A “Hardhat-like” starter for Bitcoin Cash development with:
 - **CashScript contracts**: compile to artifacts, deterministic address derivation, deployment registry
 - **CashTokens testing**: FT + NFT minting/transfer using `MockNetworkProvider` (no funds required)
 - **React + Vite web app**: renders basic chain data (block height, UTXO query) with network toggle
-- **No `.env`**: endpoints are explicit and intended to be customized by users
 
 This repo is a monorepo with two workspaces:
 
@@ -24,7 +23,7 @@ bch-react/
     artifacts/         # generated CashScript artifacts + manifest.json
     deployments/       # derived-address registry (by network/contract/address)
     test/              # vitest tests (MockNetworkProvider, CashTokens)
-    bch.config.ts      # explicit network config (no .env)
+    bch.config.ts      # explicit network config
   web/
     public/bch/        # synced config/artifacts/deployments for browser
     src/               # React app
@@ -118,7 +117,7 @@ This repo enforces **P2SH32** (no P2SH20).
 
 No regtest.
 
-### Explicit config (no `.env`)
+### Explicit config
 
 Electrum endpoints and defaults are configured in:
 

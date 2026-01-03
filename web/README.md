@@ -2,7 +2,6 @@
 
 This workspace is a minimal frontend meant to:
 
-- Load BCH configuration **without `.env`**
 - Toggle network (mainnet / chipnet)
 - Show basic chain status (electrum endpoint + block height)
 - Query UTXOs for any address
@@ -61,7 +60,7 @@ npm -w web run preview
 
 ---
 
-## Customizing endpoints (no `.env` by design)
+## Customizing endpoints
 
 Edit:
 
