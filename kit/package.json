@@ -1,0 +1,26 @@
+{
+  "name": "@bch/kit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "compile": "tsx scripts/compile.ts",
+    "address": "tsx scripts/address.ts",
+    "inspect": "tsx scripts/inspect.ts",
+    "sync-web": "tsx scripts/sync-web.ts",
+    "pretest": "npm run compile",
+    "test": "vitest run -c vitest.config.ts",
+    "test:watch": "vitest -c vitest.config.ts"
+  },
+  "dependencies": {
+    "cashscript": "^0.12.1",
+    "@bitauth/libauth": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.4",
+    "cashc": "^0.12.1",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vitest": "^0.34.3"
+  }
+}

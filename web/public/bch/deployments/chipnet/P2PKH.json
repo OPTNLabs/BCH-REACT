@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "createdAt": "2026-01-02T20:04:10.254Z",
+  "network": "chipnet",
+  "contractName": "P2PKH",
+  "addressType": "p2sh32",
+  "address": "bchtest:p073v25cm6888k9akx7da8uqkvg5j2acgmv7x9f0khcvm4qwkth0kcj9q602f",
+  "artifact": {
+    "path": "artifacts/P2PKH.json",
+    "sha256": "d9b50d748e7d4856fe811a9af6a1606c2db1b747c211fd19cf47f8102d09fc8d"
+  },
+  "constructorArgs": [
+    "00112233445566778899aabbccddeeff00112233"
+  ],
+  "electrum": {
+    "hostname": "chipnet.imaginary.cash"
+  }
+}

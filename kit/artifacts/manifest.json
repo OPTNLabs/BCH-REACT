@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-01-03T00:06:25.261Z",
+  "compiler": {
+    "name": "cashc",
+    "version": "0.12.1"
+  },
+  "contracts": {
+    "P2PKH": {
+      "artifactPath": "artifacts/P2PKH.json",
+      "sourcePath": "contracts/P2PKH.cash",
+      "sha256": "5e7f04cb757dc0515d81a971a267b35d0adc0469b9ce916bae9de965b27ec9fb"
+    }
+  }
+}

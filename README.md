@@ -1,73 +1,155 @@
-# React + TypeScript + Vite
+# BCH React Boilerplate (CashScript + CashTokens)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A “Hardhat-like” starter for Bitcoin Cash development with:
 
-Currently, two official plugins are available:
+- **CashScript contracts**: compile to artifacts, deterministic address derivation, deployment registry
+- **CashTokens testing**: FT + NFT minting/transfer using `MockNetworkProvider` (no funds required)
+- **React + Vite web app**: renders basic chain data (block height, UTXO query) with network toggle
+- **No `.env`**: endpoints are explicit and intended to be customized by users
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This repo is a monorepo with two workspaces:
 
-## React Compiler
+- `kit/` → CLI + contracts + artifacts + tests (Hardhat-ish)
+- `web/` → frontend demo UI
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Folder structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+bch-react/
+  kit/
+    contracts/         # .cash contracts
+    scripts/           # compile/address/inspect/sync-web CLI tools
+    artifacts/         # generated CashScript artifacts + manifest.json
+    deployments/       # derived-address registry (by network/contract/address)
+    test/              # vitest tests (MockNetworkProvider, CashTokens)
+    bch.config.ts      # explicit network config (no .env)
+  web/
+    public/bch/        # synced config/artifacts/deployments for browser
+    src/               # React app
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+ (recommended 20+)
+- npm
+
+Install dependencies:
+
+```bash
+npm install
 ```
+
+---
+
+## Quickstart (developer workflow)
+
+### 1) Compile CashScript contracts (kit)
+
+```bash
+npm run kit:compile
+```
+
+### 2) Derive a contract address (deterministic) and write a deployment record
+
+Example for `P2PKH` (constructor takes `bytes20 pkh`):
+
+```bash
+npm run kit:address -- --network chipnet --contract P2PKH --args '["00112233445566778899aabbccddeeff00112233"]'
+npm run kit:address -- --network mainnet --contract P2PKH --args '["00112233445566778899aabbccddeeff00112233"]'
+```
+
+### 3) Sync artifacts + deployments into the web app
+
+```bash
+npm run kit:sync-web
+```
+
+### 4) Run the web app
+
+```bash
+npm run dev
+```
+
+---
+
+## Testing (no funds required)
+
+Runs local tests using CashScript `MockNetworkProvider`:
+
+- P2SH32 contract spend tests
+- CashTokens FT transfer + NFT minting/transfer tests
+
+```bash
+npm -w kit run test
+```
+
+---
+
+## Key concepts (important BCH differences)
+
+### Deterministic contract addresses
+
+CashScript contract addresses are deterministic:
+
+- Same artifact + same constructor args ⇒ same locking bytecode ⇒ same address.
+
+Re-running `kit:address` for the same inputs yields the same result. This differs from ETH-style “deployments” which are transaction-based and produce new addresses.
+
+### No “deployment broadcast” in this boilerplate
+
+This boilerplate does **not** broadcast transactions.
+
+“Deploy” here means: **derive address + record metadata**.
+
+Funding/spending can be handled separately (and is intentionally out-of-scope for this boilerplate).
+
+### P2SH32 only
+
+This repo enforces **P2SH32** (no P2SH20).
+
+### Networks supported
+
+- `chipnet`
+- `mainnet`
+
+No regtest.
+
+### Explicit config (no `.env`)
+
+Electrum endpoints and defaults are configured in:
+
+- `kit/bch.config.ts`
+
+The `kit:sync-web` script exports a browser-safe subset into:
+
+- `web/public/bch/config.json`
+
+---
+
+## Common commands (root)
+
+```bash
+npm run kit:compile
+npm run kit:address -- --network chipnet --contract P2PKH --args '[...]'
+npm run kit:inspect -- --network chipnet --height
+npm run kit:inspect -- --network chipnet --address bchtest:...
+npm run kit:sync-web
+
+npm run web:dev
+npm run web:build
+npm run web:preview
+
+npm run dev      # sync-web + web dev
+npm run build    # sync-web + web build
+```
+
+---
+
+## Where to look next
+
+- `kit/README.md` → CLI details, config format, adding contracts, registry behavior, testing
+- `web/README.md` → how the UI loads config/artifacts/deployments and toggles networks

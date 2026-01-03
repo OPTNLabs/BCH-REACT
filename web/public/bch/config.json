@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "defaultNetwork": "chipnet",
+  "cashscript": {
+    "addressType": "p2sh32"
+  },
+  "networks": {
+    "mainnet": {
+      "displayName": "Mainnet",
+      "electrum": {
+        "defaultEndpointId": "public-mainnet-1",
+        "endpoints": [
+          {
+            "id": "public-mainnet-1",
+            "hostname": "bch.imaginary.cash"
+          }
+        ]
+      }
+    },
+    "chipnet": {
+      "displayName": "Chipnet",
+      "electrum": {
+        "defaultEndpointId": "public-chipnet-1",
+        "endpoints": [
+          {
+            "id": "public-chipnet-1",
+            "hostname": "chipnet.imaginary.cash"
+          }
+        ]
+      }
+    }
+  }
+}
