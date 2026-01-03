@@ -116,5 +116,4 @@ You can extend it using the `cashscript` provider to add:
 ## Design constraints (intentional)
 
 - Only mainnet + chipnet (no regtest)
-- Explicit hostnames (no `.env`)
 - Kept minimal so developers can replace the UI quickly

@@ -173,11 +173,13 @@ Tests use:
 ### Included tests
 
 - `test/p2pkh.test.ts`
+
   - valid spend
   - wrong pubkey (pkh mismatch)
   - wrong signature (checkSig failure)
 
 - `test/cashtokens.test.ts`
+
   - FT: create token UTXO + partial transfer + change
   - NFT: minting NFT spend creates new NFTs + transfers
 
@@ -185,25 +187,25 @@ Tests use:
 
 ## Adding a new contract
 
-1) Create a `.cash` file in:
+1. Create a `.cash` file in:
 
 ```text
 kit/contracts/
 ```
 
-2) Compile:
+2. Compile:
 
 ```bash
 npm run kit:compile
 ```
 
-3) Derive an address:
+3. Derive an address:
 
 ```bash
 npm run kit:address -- --network chipnet --contract <Name> --args '[...]'
 ```
 
-4) Add tests under:
+4. Add tests under:
 
 ```text
 kit/test/
@@ -214,5 +216,4 @@ kit/test/
 ## Notes / policies
 
 - **P2SH32 only**. Do not change to P2SH20.
-- No broadcasting; this kit is for deterministic address derivation + testing.
 - Network support is mainnet + chipnet only.

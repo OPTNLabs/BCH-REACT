@@ -12,6 +12,7 @@
     "kit:address": "npm -w kit run address --",
     "kit:inspect": "npm -w kit run inspect --",
     "kit:sync-web": "npm -w kit run sync-web",
+    "kit:reset": "npm -w kit run reset",
     "web:dev": "npm -w web run dev",
     "web:build": "npm -w web run build",
     "web:preview": "npm -w web run preview",

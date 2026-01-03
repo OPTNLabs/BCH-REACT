@@ -97,7 +97,7 @@ async function main() {
     `\nWrote manifest: ${path.relative(process.cwd(), manifestPath)}`
   );
   console.log(
-    `Tip: run "npm run web:sync" to copy artifacts into ${cfg.paths.webDir}/ for the frontend.`
+    `Tip: run "npm run kit:sync-web" to copy artifacts into ${cfg.paths.webDir}/ for the frontend.`
   );
 }
 

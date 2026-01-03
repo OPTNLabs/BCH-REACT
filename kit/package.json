@@ -8,6 +8,7 @@
     "address": "tsx scripts/address.ts",
     "inspect": "tsx scripts/inspect.ts",
     "sync-web": "tsx scripts/sync-web.ts",
+    "reset": "tsx scripts/reset.ts",
     "pretest": "npm run compile",
     "test": "vitest run -c vitest.config.ts",
     "test:watch": "vitest -c vitest.config.ts"
